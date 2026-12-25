@@ -1,24 +1,24 @@
-# test_ImgDito: builds ImgDito (core + GUI model) from the SIBLING repository src_ImgDito and registers
+# test-image-editor: builds ImgDito (core + GUI model) from the SIBLING repository src-image-editor and registers
 # ALL of its original tests (same target and test names as the original).
 # Nothing is nested; override the paths with the cache variables below.
 #
-#   cmake -S test_ImgDito -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug && cmake --build build && ctest --test-dir build
-# Needs src_ImgDito with its submodules initialised (git submodule update --init --recursive), the sibling
-# engines (src_VkCanvasLbLaw, src_VulkanFontEngine; override IMGDITO_* below / VK_CANVAS_DIR, FONT_ENGINE_DIR),
+#   cmake -S test-image-editor -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug && cmake --build build && ctest --test-dir build
+# Needs src-image-editor with its submodules initialised (git submodule update --init --recursive), the sibling
+# engines (src-vulkan-canvas-engine, src-vulkan-font-engine; override IMGDITO_* below / VK_CANVAS_DIR, FONT_ENGINE_DIR),
 # and qpdf + pdfimages (poppler) on PATH for the PDF tests.
 cmake_minimum_required(VERSION 3.22.1)
 project(imgdito_tests LANGUAGES C CXX)
 
-set(IMGDITO_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_ImgDito" CACHE PATH
-    "Path of the ImgDito sources repository (src_ImgDito)")
-set(IMGDITO_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_ImgDito" CACHE PATH
-    "Path of the ImgDito documentation repository (doc_ImgDito); informational only")
+set(IMGDITO_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src-image-editor" CACHE PATH
+    "Path of the ImgDito sources repository (src-image-editor)")
+set(IMGDITO_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc-image-editor" CACHE PATH
+    "Path of the ImgDito documentation repository (doc-image-editor); informational only")
 
 get_filename_component(IMGDITO_SRC_DIR "${IMGDITO_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 if(NOT EXISTS "${IMGDITO_SRC_DIR}/CMakeLists.txt" OR NOT EXISTS "${IMGDITO_SRC_DIR}/core/CMakeLists.txt")
   message(FATAL_ERROR
-    "test_ImgDito: the program (src_ImgDito) was not found at '${IMGDITO_SRC_DIR}'.\n"
-    "Clone/place src_ImgDito next to test_ImgDito, or pass -DIMGDITO_SRC_DIR=/path/to/src_ImgDito.")
+    "test-image-editor: the program (src-image-editor) was not found at '${IMGDITO_SRC_DIR}'.\n"
+    "Clone/place src-image-editor next to test-image-editor, or pass -DIMGDITO_SRC_DIR=/path/to/src-image-editor.")
 endif()
 
 # The sources (core, gui model, libjpeg-turbo, archive_engine, shared engines); the library targets
